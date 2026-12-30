@@ -38,7 +38,7 @@ video{display:block;width:100%;border-radius:22px;background:#000;aspect-ratio:1
 .pas{background:var(--carte);padding:clamp(4rem,9vw,7rem) 0}
 .dl{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.6rem}
 .dl article{background:var(--fond);border-radius:22px;padding:1.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}.dl h3{font-size:1.6rem;font-weight:800}.dl .b{margin-top:auto}
-.dl p{padding-bottom:.6rem}.etat{font-weight:700;color:#ffb59b;margin-top:auto;min-height:54px;display:flex;align-items:center}
+.dl p{padding-bottom:.6rem}.voie{width:100%;padding-top:1.1rem;border-top:1px solid #ffffff1f}.voie b{font-size:1.15rem}.voie p{margin-top:.3rem}.voie .etat{min-height:0}.voie .b{font-size:inherit}.etat{font-weight:700;color:#ffb59b;margin-top:auto;min-height:54px;display:flex;align-items:center}
 code{font:.95em ui-monospace,Consolas,monospace;background:#ffffff14;border-radius:6px;padding:.12em .4em;overflow-wrap:anywhere}
 .etapes{margin:3.5rem 0 0;padding-left:1.4rem;display:grid;gap:1.1rem;max-width:65ch}.etapes li::marker{font-weight:800;color:var(--orange)}.etapes li{padding-left:.5rem;color:var(--doux)}.etapes b{color:var(--texte)}
 .beta{padding:clamp(4rem,9vw,7rem) 0 0}.beta>p{max-width:56ch;margin-top:1.4rem;font-size:1.2rem}
@@ -71,13 +71,15 @@ footer{border-top:1px solid #ffffff1a;padding:2rem 0 3rem;font-size:1rem;color:v
 
 <section class="pas" id="telecharger"><div class="l"><h2>Télécharger</h2>
 <div class="dl">
-<article><h3>Windows</h3><p>Le programme qui range tes livres et les envoie au téléphone.</p><a class="b" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Windows.zip">Télécharger pour Windows</a></article>
+<article><h3>Windows</h3><p>Le programme qui range tes livres et les envoie au téléphone.</p>
+<div class="voie"><b>Avec le Microsoft Store</b><p>Tout est inclus, sans avertissement, et les mises à jour se font seules.</p><span class="etat">En cours de validation par Microsoft</span></div>
+<div class="voie"><b>Avec le fichier .zip</b><p>Disponible tout de suite. Suis les étapes plus bas pour préparer le PC.</p><a class="b" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Windows.zip">Télécharger le .zip</a></div></article>
 <article><h3>Linux</h3><p>Le même serveur, sans fenêtre, pour une machine qui reste allumée.</p><a class="b" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Linux.tar.gz">Télécharger pour Linux</a></article>
 <article><h3>Android</h3><p>L'application pour écouter et lire, avec un livre de démonstration pour essayer sans PC.</p><a class="b" href="#beta">Rejoindre la bêta Android</a></article>
 <article><h3>iPhone et iPad</h3><p>Rien à installer : Cygnet s'ouvre dans Safari, avec iOS 17 ou plus récent.</p><span class="etat">Scanne le code affiché par le PC</span></article>
 </div>
-<ol class="etapes"><li><b>Prépare le PC.</b> Cygnet a besoin de Node.js et de FFmpeg. Sous Windows, ouvre le Terminal et colle : <code>winget install OpenJS.NodeJS.LTS Gyan.FFmpeg</code></li>
-<li><b>Lance Cygnet.</b> Décompresse le fichier, ouvre <code>Cygnet.exe</code> et choisis le dossier de tes livres. Windows peut afficher un avertissement, car le programme n'est pas signé.</li>
+<ol class="etapes"><li><b>Prépare le PC.</b> Avec le .zip ou sous Linux, Cygnet a besoin de Node.js et de FFmpeg. Sous Windows, ouvre le Terminal et colle : <code>winget install OpenJS.NodeJS.LTS Gyan.FFmpeg</code></li>
+<li><b>Lance Cygnet.</b> Décompresse le fichier, ouvre <code>Cygnet.exe</code> et choisis le dossier de tes livres. Windows peut afficher un avertissement, car le .zip n'est pas signé.</li>
 <li><b>Relie ton téléphone.</b> Clique sur « Téléphone » et scanne le code. Les deux appareils doivent être sur le même Wi-Fi.</li></ol>
 <span class="note">Sous Linux, le mode d'emploi est dans le fichier <code>README.md</code> du téléchargement.</span>
 </div></section>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cygnet : tes livres audio et tes ebooks, réunis</title>
+<meta name="description" content="Range tes livres audio, romans et mangas sur ton PC, écoute-les ou lis-les sur ton téléphone, et reprends toujours au bon endroit. Gratuit, sans compte ni publicité.">
+<meta property="og:title" content="Cygnet : tous tes livres, enfin réunis">
+<meta property="og:description" content="Livres audio, romans et mangas, de ton PC à ton téléphone. Gratuit, sans compte ni publicité.">
+<meta name="theme-color" content="#0a0e1c">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Figtree;src:url(figtree.ttf);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--fond:#0a0e1c;--carte:#141a2e;--texte:#f3f5fb;--doux:#b4bcd3;--orange:#ff7a4d;--bleu:#1f3f93}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font:1.125rem/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800}p{margin:0;color:var(--doux)}
+.l{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+header{position:absolute;inset:0 0 auto;z-index:3}header .l{display:flex;align-items:center;gap:.7rem;padding:1.4rem 0;font-weight:800;font-size:1.3rem}
+header img{width:40px}header nav{margin-left:auto;display:flex;gap:1.6rem;font-size:1rem;font-weight:600}header nav a{text-decoration:none;padding:.4rem 0}
+.haut{position:relative;min-height:min(100svh,860px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.mur{position:absolute;inset:-25% -20%;z-index:-2;display:grid;gap:18px;align-content:center;transform:perspective(1300px) rotateX(24deg) rotateZ(-9deg)}
+.rang{display:flex;gap:18px;width:max-content;animation:va 90s linear infinite}.rang:nth-child(even){animation-direction:reverse}
+.rang img{height:clamp(150px,19vw,250px);border-radius:12px;display:block}@keyframes va{to{transform:translateX(-50%)}}
+.haut::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 75% 60% at 50% 50%,#0a0e1cf0 25%,#0a0e1c99 70%,#0a0e1ccc),linear-gradient(transparent 65%,var(--fond))}
+.haut .l{text-align:center;padding:7rem 0 5rem}
+h1{font-size:clamp(2.9rem,9vw,6.4rem);font-weight:800}
+.haut p{text-wrap:balance;font-size:clamp(1.15rem,2.3vw,1.45rem);line-height:1.45;max-width:34ch;margin:1.6rem auto 2.4rem;color:#dfe4f3}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.7rem 1.7rem;border-radius:99px;font-weight:700;text-decoration:none;background:var(--orange);color:#1c0a03;transition:background .15s}
+.b:hover{background:#ff9570}.b.s{background:#ffffff1c;color:var(--texte)}.b.s:hover{background:#ffffff30}
+.bs{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}.bs+small,.note{display:block;margin-top:1.2rem;color:var(--doux);font-size:1rem}
+video{display:block;width:100%;border-radius:22px;background:#000;aspect-ratio:16/9}
+.f{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(2rem,7vw,6rem);padding:clamp(3.5rem,8vw,6.5rem) 0}
+.f p{font-size:1.25rem;line-height:1.5;margin-top:1.3rem;max-width:32ch}.f:nth-of-type(even) .t{order:2}
+.tel{box-sizing:content-box;justify-self:center;width:min(272px,68vw);aspect-ratio:1/2;border-radius:40px;overflow:hidden;border:9px solid #1d243c;box-shadow:0 0 0 2px #46506f,0 40px 90px var(--lueur)}.tel img{width:100%;height:auto;display:block}
+.pas{background:var(--carte);padding:clamp(4rem,9vw,7rem) 0}
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.6rem}
+.dl article{background:var(--fond);border-radius:22px;padding:1.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}.dl h3{font-size:1.6rem;font-weight:800}.dl .b{margin-top:auto}
+.dl p{padding-bottom:.6rem}.etat{font-weight:700;color:#ffb59b;margin-top:auto;min-height:54px;display:flex;align-items:center}
+code{font:.95em ui-monospace,Consolas,monospace;background:#ffffff14;border-radius:6px;padding:.12em .4em;overflow-wrap:anywhere}
+.etapes{margin:3.5rem 0 0;padding-left:1.4rem;display:grid;gap:1.1rem;max-width:65ch}.etapes li::marker{font-weight:800;color:var(--orange)}.etapes li{padding-left:.5rem;color:var(--doux)}.etapes b{color:var(--texte)}
+.prive{padding:clamp(4rem,9vw,7rem) 0}.prive p{max-width:60ch;margin-top:1.4rem;font-size:1.2rem}
+footer{border-top:1px solid #ffffff1a;padding:2rem 0 3rem;font-size:1rem;color:var(--doux)}footer .l{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem}
+@media(max-width:760px){.f,.dl{grid-template-columns:1fr}.f{text-align:center}.f p{margin-inline:auto}.f:nth-of-type(even) .t{order:0}header nav a:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){.rang{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="l"><img src="icon.svg" alt="">Cygnet<nav><a href="#video">Vidéo</a><a href="#telecharger">Télécharger</a></nav></div></header>
+<main>
+<section class="haut"><div class="mur" aria-hidden="true" id="mur"></div>
+<div class="l"><h1>Tous tes livres,<br>enfin réunis.</h1>
+<p>Livres audio, romans et mangas passent de ton PC à ton téléphone, et reprennent là où tu t'étais arrêté.</p>
+<div class="bs"><a class="b" href="#telecharger">Télécharger Cygnet</a><a class="b s" href="#video">Voir la vidéo</a></div><small>Gratuit, sans compte et sans publicité.</small></div></section>
+
+<section class="l" id="video"><video controls preload="none" playsinline poster="img/affiche.webp" src="presentation.mp4" aria-label="Présentation de Cygnet en 35 secondes, en musique"></video></section>
+
+<div class="l">
+<section class="f" style="--lueur:#a01c2c66"><div class="t"><h2>Reprends pile où tu étais.</h2><p>Chapitres, vitesse, minuteur de veille : l'écoute continue écran éteint, et ta position suit du téléphone au PC.</p></div><div class="tel"><img src="img/ecouter.webp" width="600" height="1200" loading="lazy" alt="Le lecteur audio, avec la couverture, les chapitres et le bouton pause"></div></section>
+<section class="f" style="--lueur:#e0702a55"><div class="t"><h2>Tourne vraiment les pages.</h2><p>Sur Android, la page se courbe sous ton doigt. Romans, BD et mangas, même de droite à gauche.</p></div><div class="tel"><img src="img/pages.webp" width="600" height="1200" loading="lazy" alt="Une page de manga qui se tourne sous le doigt"></div></section>
+<section class="f" style="--lueur:#8a2a6a66"><div class="t"><h2>Ferme les yeux.</h2><p>Le mode zen ne garde que la couverture, sur un fond animé à ses couleurs.</p></div><div class="tel"><img src="img/zen.webp" width="600" height="1200" loading="lazy" alt="Le mode zen, avec une couverture sur un fond coloré"></div></section>
+<section class="f" style="--lueur:#1c8f9a55"><div class="t"><h2>De ton PC à ta poche.</h2><p>Copie un livre par ton Wi-Fi, puis emporte-le : il s'écoute et se lit sans PC ni Internet.</p></div><div class="tel"><img src="img/copier.webp" width="600" height="1200" loading="lazy" alt="Un livre en cours de copie depuis le PC"></div></section>
+</div>
+
+<section class="pas" id="telecharger"><div class="l"><h2>Télécharger</h2>
+<div class="dl">
+<article><h3>Windows</h3><p>Le programme qui range tes livres et les envoie au téléphone.</p><a class="b" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Windows.zip">Télécharger pour Windows</a></article>
+<article><h3>Linux</h3><p>Le même serveur, sans fenêtre, pour une machine qui reste allumée.</p><a class="b" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Linux.tar.gz">Télécharger pour Linux</a></article>
+<article><h3>Android</h3><p>L'application pour écouter et lire, avec un livre de démonstration pour essayer sans PC.</p><span class="etat">Bientôt sur Google Play</span></article>
+<article><h3>iPhone et iPad</h3><p>Rien à installer : Cygnet s'ouvre dans Safari, avec iOS 17 ou plus récent.</p><span class="etat">Scanne le code affiché par le PC</span></article>
+</div>
+<ol class="etapes"><li><b>Prépare le PC.</b> Cygnet a besoin de Node.js et de FFmpeg. Sous Windows, ouvre le Terminal et colle : <code>winget install OpenJS.NodeJS.LTS Gyan.FFmpeg</code></li>
+<li><b>Lance Cygnet.</b> Décompresse le fichier, ouvre <code>Cygnet.exe</code> et choisis le dossier de tes livres. Windows peut afficher un avertissement, car le programme n'est pas signé.</li>
+<li><b>Relie ton téléphone.</b> Clique sur « Téléphone » et scanne le code. Les deux appareils doivent être sur le même Wi-Fi.</li></ol>
+<span class="note">Sous Linux, le mode d'emploi est dans le fichier <code>README.md</code> du téléchargement.</span>
+</div></section>
+
+<section class="l prive"><h2>Tes livres restent chez toi.</h2><p>Pas de compte, pas de publicité, pas de suivi. Cygnet ne vend et ne fournit aucun livre : il ouvre ceux que tu possèdes déjà.</p><p>Seuls le titre et l'auteur peuvent partir sur Internet, pour trouver une couverture manquante. Cela se désactive dans les options.</p></section>
+</main>
+<footer><div class="l"><a href="https://jbey64.github.io/cygnet-confidentialite/">Confidentialité</a><a href="mailto:jb.bille.dev@gmail.com">Contact</a><span>Les couvertures montrées ici ont été dessinées pour la présentation.</span></div></footer>
+<script>
+const mur=document.getElementById('mur');for(let r=0;r<5;r++){const d=document.createElement('div');d.className='rang';for(let i=0;i<28;i++){const m=new Image;m.alt='';m.src='img/c/'+String((r*5+i%14)%22).padStart(2,'0')+'.webp';d.append(m)}mur.append(d)}
+</script>
+</body>
+</html>

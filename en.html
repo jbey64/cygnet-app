@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cygnet: your audiobooks and ebooks, together</title>
+<meta name="description" content="Keep your audiobooks, novels and manga on your PC, listen to them or read them on your phone, and always pick up at the right place. Free, no account, no ads.">
+<meta property="og:title" content="Cygnet: all your books, together at last">
+<meta property="og:description" content="Audiobooks, novels and manga, from your PC to your phone. Free, no account, no ads.">
+<meta name="theme-color" content="#0a0e1c">
+<link rel="icon" href="icon.svg">
+<link rel="alternate" hreflang="fr" href="https://jbey64.github.io/cygnet-app/">
+<link rel="alternate" hreflang="en" href="https://jbey64.github.io/cygnet-app/en.html">
+<style>
+@font-face{font-family:Figtree;src:url(figtree.ttf);font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--fond:#0a0e1c;--carte:#141a2e;--texte:#f3f5fb;--doux:#b4bcd3;--orange:#ff7a4d;--bleu:#1f3f93}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font:1.125rem/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800}p{margin:0;color:var(--doux)}
+.l{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+header{position:absolute;inset:0 0 auto;z-index:3}header .l{display:flex;align-items:center;gap:.7rem;padding:1.4rem 0;font-weight:800;font-size:1.3rem}
+header img{width:40px}header nav{margin-left:auto;display:flex;gap:1.6rem;font-size:1rem;font-weight:600}header nav a{text-decoration:none;padding:.4rem 0}
+.haut{position:relative;min-height:min(100svh,860px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.mur{position:absolute;inset:-25% -20%;z-index:-2;display:grid;gap:18px;align-content:center;transform:perspective(1300px) rotateX(24deg) rotateZ(-9deg)}
+.rang{display:flex;gap:18px;width:max-content;animation:va 90s linear infinite}.rang:nth-child(even){animation-direction:reverse}
+.rang img{height:clamp(150px,19vw,250px);border-radius:12px;display:block}@keyframes va{to{transform:translateX(-50%)}}
+.haut::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 75% 60% at 50% 50%,#0a0e1cf0 25%,#0a0e1c99 70%,#0a0e1ccc),linear-gradient(transparent 65%,var(--fond))}
+.haut .l{text-align:center;padding:7rem 0 5rem}
+h1{font-size:clamp(2.9rem,9vw,6.4rem);font-weight:800}
+.haut p{text-wrap:balance;font-size:clamp(1.15rem,2.3vw,1.45rem);line-height:1.45;max-width:34ch;margin:1.6rem auto 2.4rem;color:#dfe4f3}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.7rem 1.7rem;border-radius:99px;font-weight:700;text-decoration:none;background:var(--orange);color:#1c0a03;transition:background .15s}
+.b:hover{background:#ff9570}.b.s{background:#ffffff1c;color:var(--texte)}.b.s:hover{background:#ffffff30}
+.bs{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}.bs+small,.note{display:block;margin-top:1.2rem;color:var(--doux);font-size:1rem}
+video{display:block;width:100%;border-radius:22px;background:#000;aspect-ratio:16/9}
+.f{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(2rem,7vw,6rem);padding:clamp(3.5rem,8vw,6.5rem) 0}
+.f p{font-size:1.25rem;line-height:1.5;margin-top:1.3rem;max-width:32ch}.f:nth-of-type(even) .t{order:2}
+.tel{box-sizing:content-box;justify-self:center;width:min(272px,68vw);aspect-ratio:1/2;border-radius:40px;overflow:hidden;border:9px solid #1d243c;box-shadow:0 0 0 2px #46506f,0 40px 90px var(--lueur)}.tel img{width:100%;height:auto;display:block}
+.pas{background:var(--carte);padding:clamp(4rem,9vw,7rem) 0}
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.6rem}
+.dl article{background:var(--fond);border-radius:22px;padding:1.9rem;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}.dl h3{font-size:1.6rem;font-weight:800}.dl .b{margin-top:auto}
+.dl p{padding-bottom:.6rem}.voie{width:100%;padding-top:1.1rem;border-top:1px solid #ffffff1f}.voie b{font-size:1.15rem}.voie p{margin-top:.3rem}.voie .b{font-size:inherit}.etat{font-weight:700;color:#ffb59b;margin-top:auto;min-height:54px;display:flex;align-items:center}
+code{font:.95em ui-monospace,Consolas,monospace;background:#ffffff14;border-radius:6px;padding:.12em .4em;overflow-wrap:anywhere}
+.etapes{margin:3.5rem 0 0;padding-left:1.4rem;display:grid;gap:1.1rem;max-width:65ch}.etapes li::marker{font-weight:800;color:var(--orange)}.etapes li{padding-left:.5rem;color:var(--doux)}.etapes b{color:var(--texte)}
+.beta{padding:clamp(4rem,9vw,7rem) 0 0}.beta>p{max-width:56ch;margin-top:1.4rem;font-size:1.2rem}
+.beta ol{list-style:none;counter-reset:n;margin:2.4rem 0 0;padding:0;border-top:1px solid #ffffff1f}
+.beta li{counter-increment:n;display:grid;grid-template-columns:3rem 1fr auto;gap:.4rem 1.4rem;align-items:center;padding:1.6rem 0;border-bottom:1px solid #ffffff1f}
+.beta li::before{content:counter(n);font-size:2.4rem;line-height:1;font-weight:800;color:var(--orange)}
+.beta h3{font-size:1.4rem;font-weight:800}.beta li p{margin-top:.35rem;max-width:52ch}.beta .b,.att{width:15rem}.att{color:#ffb59b;font-weight:600;font-size:1rem;line-height:1.4;text-align:center}
+.prive{padding:clamp(4rem,9vw,7rem) 0}.prive p{max-width:60ch;margin-top:1.4rem;font-size:1.2rem}
+footer{border-top:1px solid #ffffff1a;padding:2rem 0 3rem;font-size:1rem;color:var(--doux)}footer .l{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem}
+@media(max-width:760px){.f,.dl{grid-template-columns:1fr}.f{text-align:center}.f p{margin-inline:auto}.f:nth-of-type(even) .t{order:0}.beta li{grid-template-columns:2.2rem 1fr;align-items:start}.beta .b,.att{grid-column:2;justify-self:start;margin-top:.7rem;width:auto;text-align:left}header nav a:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){.rang{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="l"><img src="icon.svg" alt="">Cygnet<nav><a href="#video">Video</a><a href="#telecharger">Download</a><a href="./" lang="fr" hreflang="fr">Français</a></nav></div></header>
+<main>
+<section class="haut"><div class="mur" aria-hidden="true" id="mur"></div>
+<div class="l"><h1>All your books,<br>together at last.</h1>
+<p>Audiobooks, novels and manga go from your PC to your phone, and pick up right where you left off.</p>
+<div class="bs"><a class="b" href="#telecharger">Download Cygnet</a><a class="b s" href="#video">Watch the video</a></div><small>Free, no account, no ads.</small></div></section>
+
+<section class="l" id="video"><video controls preload="none" playsinline poster="img/en/poster.webp" src="presentation-en.mp4" aria-label="Cygnet in 35 seconds, with music"></video></section>
+
+<div class="l">
+<section class="f" style="--lueur:#a01c2c66"><div class="t"><h2>Pick up right where you were.</h2><p>Chapters, speed, sleep timer: listening goes on with the screen off, and your position follows you from phone to PC.</p></div><div class="tel"><img src="img/en/listen.webp" width="600" height="1200" loading="lazy" alt="The audio player, with the cover, the chapters and the pause button"></div></section>
+<section class="f" style="--lueur:#e0702a55"><div class="t"><h2>Really turn the pages.</h2><p>On Android, the page curls under your finger. Novels, comics and manga, even right to left.</p></div><div class="tel"><img src="img/pages.webp" width="600" height="1200" loading="lazy" alt="A manga page turning under the finger"></div></section>
+<section class="f" style="--lueur:#8a2a6a66"><div class="t"><h2>Close your eyes.</h2><p>Zen mode keeps only the cover, on an animated background in its colours.</p></div><div class="tel"><img src="img/zen.webp" width="600" height="1200" loading="lazy" alt="Zen mode, with a cover on a colourful background"></div></section>
+<section class="f" style="--lueur:#1c8f9a55"><div class="t"><h2>From your PC to your pocket.</h2><p>Copy a book over your Wi-Fi, then take it with you: listen or read without the PC or the Internet.</p></div><div class="tel"><img src="img/en/copy.webp" width="600" height="1200" loading="lazy" alt="A book being copied from the PC"></div></section>
+</div>
+
+<section class="pas" id="telecharger"><div class="l"><h2>Download</h2>
+<div class="dl">
+<article><h3>Windows</h3><p>The program that sorts your books and sends them to your phone.</p>
+<div class="voie"><b>From the Microsoft Store (recommended)</b><p>Everything is included, with no warning, and updates are automatic.</p><a class="b" href="https://apps.microsoft.com/detail/9NDZKF2JB9G0">Get it from the Store</a></div>
+<div class="voie"><b>With the .zip file</b><p>To install without the Store. Follow the steps below to set up the PC.</p><a class="b s" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Windows.zip">Download the .zip</a></div></article>
+<article><h3>Linux</h3><p>The same server, without a window, for a machine that stays on.</p><a class="b" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Linux.tar.gz">Download for Linux</a></article>
+<article><h3>Android</h3><p>The app to listen and read, with a sample book to try it without a PC.</p><a class="b" href="#beta">Join the Android beta</a></article>
+<article><h3>iPhone and iPad</h3><p>Nothing to download: Cygnet opens in Safari, on iOS 17 or later. Add it to your Home Screen to get it full screen, with its own icon, like an app.</p><a class="b" href="#iphone">See how</a></article>
+</div>
+<ol class="etapes"><li><b>Set up the PC.</b> With the Microsoft Store, skip this step. With the .zip or on Linux, Cygnet needs Node.js and FFmpeg. On Windows, open Terminal and paste: <code>winget install OpenJS.NodeJS.LTS Gyan.FFmpeg</code></li>
+<li><b>Start Cygnet.</b> Open it from the Start menu or, with the .zip, extract the file and open <code>Cygnet.exe</code>. Then choose the folder with your books. With the .zip, Windows may show a warning, because it is not signed.</li>
+<li><b>Connect your phone.</b> Click “Phone” and scan the code. Both devices must be on the same Wi-Fi.</li>
+<li id="iphone"><b>On iPhone and iPad, add the icon.</b> The code opens Cygnet in Safari. Tap the share button, then “Add to Home Screen”. Do it before downloading books: those saved in Safari and those saved in the icon are kept separately.</li></ol>
+<span class="note">On Linux, run <code>./cygnet-server help</code> to see the commands. The <code>README.md</code> file in the download has the full instructions, in French.</span>
+</div></section>
+
+<section class="l beta" id="beta"><h2>Join the Android beta.</h2>
+<p>Cygnet is not open to everyone on Google Play yet. To try it before the others, you need a phone with Android 8 or later and a Google account set to France.</p>
+<ol><li><div><h3>Join the group</h3><p>Sign in with the Google account of your phone, then choose “Join group”.</p></div><a class="b" href="https://groups.google.com/g/cygnet-beta">Join the group</a></li>
+<li><div><h3>Become a tester</h3><p>With the same account, accept the invitation on Google's page.</p></div><a class="b" href="https://play.google.com/apps/testing/app.cygnet.reader">Become a tester</a></li>
+<li><div><h3>Install Cygnet</h3><p>Do it on your phone, with the same account. Stay in the test for at least 14 days: Google asks for this before opening the app to everyone.</p></div><a class="b" href="https://play.google.com/store/apps/details?id=app.cygnet.reader">Install Cygnet</a></li></ol>
+<span class="note">Follow the steps in order: without the first two, Google Play says the app cannot be found. If it still does afterwards, wait a few minutes and try again.</span></section>
+
+<section class="l prive"><h2>Your books stay at home.</h2><p>No account, no ads, no tracking. Cygnet does not sell or provide any books: it opens the ones you already own.</p><p>Only the title and author may be sent over the Internet, to find a missing cover. You can turn this off in the options.</p></section>
+</main>
+<footer><div class="l"><a href="https://jbey64.github.io/cygnet-confidentialite/en.html">Privacy</a><a href="mailto:jb.bille.dev@gmail.com">Contact</a><span>The covers shown here were drawn for this presentation.</span></div></footer>
+<script>
+const mur=document.getElementById('mur');for(let r=0;r<5;r++){const d=document.createElement('div');d.className='rang';for(let i=0;i<28;i++){const m=new Image;m.alt='';m.src='img/c/'+String((r*5+i%14)%22).padStart(2,'0')+'.webp';d.append(m)}mur.append(d)}
+</script>
+</body>
+</html>

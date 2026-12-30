@@ -41,9 +41,14 @@ video{display:block;width:100%;border-radius:22px;background:#000;aspect-ratio:1
 .dl p{padding-bottom:.6rem}.etat{font-weight:700;color:#ffb59b;margin-top:auto;min-height:54px;display:flex;align-items:center}
 code{font:.95em ui-monospace,Consolas,monospace;background:#ffffff14;border-radius:6px;padding:.12em .4em;overflow-wrap:anywhere}
 .etapes{margin:3.5rem 0 0;padding-left:1.4rem;display:grid;gap:1.1rem;max-width:65ch}.etapes li::marker{font-weight:800;color:var(--orange)}.etapes li{padding-left:.5rem;color:var(--doux)}.etapes b{color:var(--texte)}
+.beta{padding:clamp(4rem,9vw,7rem) 0 0}.beta>p{max-width:56ch;margin-top:1.4rem;font-size:1.2rem}
+.beta ol{list-style:none;counter-reset:n;margin:2.4rem 0 0;padding:0;border-top:1px solid #ffffff1f}
+.beta li{counter-increment:n;display:grid;grid-template-columns:3rem 1fr auto;gap:.4rem 1.4rem;align-items:center;padding:1.6rem 0;border-bottom:1px solid #ffffff1f}
+.beta li::before{content:counter(n);font-size:2.4rem;line-height:1;font-weight:800;color:var(--orange)}
+.beta h3{font-size:1.4rem;font-weight:800}.beta li p{margin-top:.35rem;max-width:52ch}.beta .b,.att{width:15rem}.att{color:#ffb59b;font-weight:600;font-size:1rem;line-height:1.4;text-align:center}
 .prive{padding:clamp(4rem,9vw,7rem) 0}.prive p{max-width:60ch;margin-top:1.4rem;font-size:1.2rem}
 footer{border-top:1px solid #ffffff1a;padding:2rem 0 3rem;font-size:1rem;color:var(--doux)}footer .l{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem}
-@media(max-width:760px){.f,.dl{grid-template-columns:1fr}.f{text-align:center}.f p{margin-inline:auto}.f:nth-of-type(even) .t{order:0}header nav a:first-child{display:none}}
+@media(max-width:760px){.f,.dl{grid-template-columns:1fr}.f{text-align:center}.f p{margin-inline:auto}.f:nth-of-type(even) .t{order:0}.beta li{grid-template-columns:2.2rem 1fr;align-items:start}.beta .b,.att{grid-column:2;justify-self:start;margin-top:.7rem;width:auto;text-align:left}header nav a:first-child{display:none}}
 @media(prefers-reduced-motion:reduce){.rang{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -68,7 +73,7 @@ footer{border-top:1px solid #ffffff1a;padding:2rem 0 3rem;font-size:1rem;color:v
 <div class="dl">
 <article><h3>Windows</h3><p>Le programme qui range tes livres et les envoie au téléphone.</p><a class="b" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Windows.zip">Télécharger pour Windows</a></article>
 <article><h3>Linux</h3><p>Le même serveur, sans fenêtre, pour une machine qui reste allumée.</p><a class="b" href="https://github.com/jbey64/cygnet-app/releases/latest/download/Cygnet-Linux.tar.gz">Télécharger pour Linux</a></article>
-<article><h3>Android</h3><p>L'application pour écouter et lire, avec un livre de démonstration pour essayer sans PC.</p><span class="etat">Bientôt sur Google Play</span></article>
+<article><h3>Android</h3><p>L'application pour écouter et lire, avec un livre de démonstration pour essayer sans PC.</p><a class="b" href="#beta">Rejoindre la bêta Android</a></article>
 <article><h3>iPhone et iPad</h3><p>Rien à installer : Cygnet s'ouvre dans Safari, avec iOS 17 ou plus récent.</p><span class="etat">Scanne le code affiché par le PC</span></article>
 </div>
 <ol class="etapes"><li><b>Prépare le PC.</b> Cygnet a besoin de Node.js et de FFmpeg. Sous Windows, ouvre le Terminal et colle : <code>winget install OpenJS.NodeJS.LTS Gyan.FFmpeg</code></li>
@@ -76,6 +81,13 @@ footer{border-top:1px solid #ffffff1a;padding:2rem 0 3rem;font-size:1rem;color:v
 <li><b>Relie ton téléphone.</b> Clique sur « Téléphone » et scanne le code. Les deux appareils doivent être sur le même Wi-Fi.</li></ol>
 <span class="note">Sous Linux, le mode d'emploi est dans le fichier <code>README.md</code> du téléchargement.</span>
 </div></section>
+
+<section class="l beta" id="beta"><h2>Rejoins la bêta Android.</h2>
+<p>Cygnet n'est pas encore ouvert à tous sur Google Play. Pour l'essayer avant les autres, il te faut un téléphone sous Android 8 ou plus récent et un compte Google réglé sur la France.</p>
+<ol><li><div><h3>Rejoins le groupe</h3><p>Connecte-toi avec le compte Google de ton téléphone, puis choisis «&nbsp;Rejoindre le groupe&nbsp;».</p></div><a class="b" href="https://groups.google.com/g/cygnet-beta">Rejoindre le groupe</a></li>
+<li><div><h3>Deviens testeur</h3><p>Avec le même compte, accepte l'invitation sur la page de Google.</p></div><span class="att">Disponible dès que Google aura validé le test</span></li>
+<li><div><h3>Installe Cygnet</h3><p>Reste inscrit au moins 14 jours : c'est ce que Google demande avant d'ouvrir l'application à tous.</p></div><span class="att">Disponible dès que Google aura validé le test</span></li></ol>
+<span class="note">Tu peux rejoindre le groupe dès maintenant. Reviens ensuite sur cette page pour installer Cygnet : Google répond en général sous sept jours.</span></section>
 
 <section class="l prive"><h2>Tes livres restent chez toi.</h2><p>Pas de compte, pas de publicité, pas de suivi. Cygnet ne vend et ne fournit aucun livre : il ouvre ceux que tu possèdes déjà.</p><p>Seuls le titre et l'auteur peuvent partir sur Internet, pour trouver une couverture manquante. Cela se désactive dans les options.</p></section>
 </main>
